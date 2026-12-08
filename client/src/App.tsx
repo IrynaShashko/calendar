@@ -60,7 +60,7 @@ function App() {
   );
 
   const isMobile = useIsMobile(768);
-  const { language, user, openAuthModal } = useAuth();
+  const { language, user, authLoading, openAuthModal } = useAuth();
 
   const weekDays = useMemo(() => translations[language].weekDays, [language]);
 
@@ -368,7 +368,7 @@ function App() {
         </DragDropContext>
       </FullScreenContainer>
       <TaskModal
-        isOpen={isModalOpen}
+        isOpen={isModalOpen && !authLoading}
         onClose={closeModal}
         onSave={handleSaveTask}
         title={taskTitle}

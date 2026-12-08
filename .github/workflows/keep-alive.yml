@@ -11,4 +11,4 @@ jobs:
     steps:
       - name: Send request to app
         run: |
-          curl -I https://calendar-tau-green.vercel.app/
+          curl -fsS --max-time 30 --retry 2 https://calendar-tau-green.vercel.app/api/health

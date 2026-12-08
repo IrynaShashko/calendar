@@ -18,4 +18,6 @@ const taskSchema = new Schema<TaskDocument>({
   },
 });
 
+taskSchema.index({ userId: 1, order: 1 });
+
 export const TaskModel = model<TaskDocument>("Task", taskSchema);

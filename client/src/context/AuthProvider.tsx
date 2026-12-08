@@ -11,7 +11,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
   const [user, setUser] = useState<Omit<UserType, "password"> | null>(null);
-  const [loading, setLoading] = useState(true); 
+  const [authLoading, setAuthLoading] = useState(true);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
 
   useEffect(() => {
@@ -21,9 +21,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
         setUser(response.data.user);
       } catch (error) {
         console.info("Not authenticated or session expired", error);
-        setUser(null);
       } finally {
-        setLoading(false);
+        setAuthLoading(false);
       }
     };
     checkAuth();
@@ -47,13 +46,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
       setUser(null);
     }
   };
-  
-  if (loading) return null;
 
   return (
     <AuthContext.Provider
       value={{
         user,
+        authLoading,
         setUser,
         logout,
         language,

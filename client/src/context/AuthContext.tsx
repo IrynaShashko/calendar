@@ -4,6 +4,7 @@ import type { Language } from "src/types/calendar.types";
 
 interface AuthContextType {
   user: Omit<UserType, "password"> | null;
+  authLoading: boolean;
   setUser: (user: Omit<UserType, "password"> | null) => void;
   logout: () => void;
   language: Language;

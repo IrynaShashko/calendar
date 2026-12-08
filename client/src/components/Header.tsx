@@ -52,7 +52,8 @@ export const Header = ({
   goToTask,
   translations,
 }: HeaderProps) => {
-  const { language, setLanguage, user, logout, openAuthModal } = useAuth();
+  const { language, setLanguage, user, authLoading, logout, openAuthModal } =
+    useAuth();
 
   return (
     <HeaderWrapper>
@@ -76,7 +77,11 @@ export const Header = ({
                   </LogoutButton>
                 </UserContainer>
               ) : (
-                <LoginButton onClick={openAuthModal}>
+                <LoginButton
+                  onClick={openAuthModal}
+                  // Keeps its space, but hidden until we know who the user is
+                  style={{ visibility: authLoading ? "hidden" : "visible" }}
+                >
                   <LogIn size={16} />
                   {translations.login}
                 </LoginButton>

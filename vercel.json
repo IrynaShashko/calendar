@@ -12,6 +12,23 @@
       "use": "@vercel/static-build"
     }
   ],
+  "crons": [
+    {
+      "path": "/api/health",
+      "schedule": "0 6 * * *"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ],
   "rewrites": [
     {
       "destination": "server/src/index.ts",

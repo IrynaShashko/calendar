@@ -9,6 +9,8 @@ import  {swaggerDocument}  from "./docs/swaggerDocs.js";
 import authRoutes from "./routes/authRoutes.js";
 import taskRoutes from "./routes/taskRoutes.js";
 
+import { dbMiddleware } from "./middlewares/dbMiddleware.js";
+
 dotenv.config();
 
 const app = express();
@@ -36,30 +38,22 @@ const swaggerOptions = {
   ],
 };
 
-let isConnected = false;
-
-const connectDB = async () => {
-  if (isConnected) return;
-
-  try {
-    const db = await mongoose.connect(process.env.MONGO_URI!);
-    isConnected = db.connections[0].readyState === 1;
-    console.log("✅ MongoDB connected");
-  } catch (err) {
-    console.error("DB Error:", err);
-  }
-};
-
-app.use(async (req, res, next) => {
-  await connectDB();
-  next();
-});
-
 app.use(
   "/api-docs",
   swaggerUi.serve,
   swaggerUi.setup(swaggerDocument, swaggerOptions),
 );
+
+// Pinged by the keep-alive workflow to keep the function and DB connection warm.
+app.get("/api/health", dbMiddleware, async (_req, res) => {
+  try {
+    await mongoose.connection.db!.admin().ping();
+    res.json({ status: "ok" });
+  } catch (err) {
+    console.error("Health check error:", err);
+    res.status(503).json({ status: "error" });
+  }
+});
 
 app.use("/api/auth", authRoutes);
 app.use("/api/tasks", taskRoutes);

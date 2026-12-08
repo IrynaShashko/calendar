@@ -7,10 +7,11 @@ import {
 } from "../controllers/taskController.js";
 
 import { authMiddleware } from "../middlewares/authMiddleware.js";
+import { dbMiddleware } from "../middlewares/dbMiddleware.js";
 
 const router = express.Router();
 
-router.use(authMiddleware);
+router.use(authMiddleware, dbMiddleware);
 
 router.get("/", getAllTasks);
 router.post("/", createTask);

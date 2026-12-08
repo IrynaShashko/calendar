@@ -1,6 +1,6 @@
 import styled from "@emotion/styled";
 
-import headerBg from "../assets/background.png";
+import headerBg from "../assets/background.webp";
 
 export const FullScreenContainer = styled.div`
   display: flex;
