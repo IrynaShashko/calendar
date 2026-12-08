@@ -12,6 +12,7 @@
       "use": "@vercel/static-build"
     }
   ],
+  "regions": ["fra1"],
   "crons": [
     {
       "path": "/api/health",
